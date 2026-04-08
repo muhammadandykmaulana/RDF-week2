@@ -1,0 +1,33 @@
+@prefix ex: <http://example.org/tvseries/> .
+@prefix exterms: <http://example.org/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Representasi Serial TV sebagai Subject
+ex:SherlockBBC rdf:type exterms:TVSeries ;
+                  
+                  # 1. Plain Literal dengan Language Tag
+                  exterms:title "Sherlock"@en ; 
+                  
+                  # 2. Typed Literal (Integer & Decimal)
+                  exterms:releaseYear "2010"^^xsd:integer ; 
+                  exterms:ratingValue "9.1"^^xsd:decimal ;
+                  
+                  # 3. Blank Node untuk mendeskripsikan Kreator (Steven Moffat)
+                  exterms:createdBy [
+                      exterms:firstName "Steven" ;
+                      exterms:lastName "Moffat"
+                  ] ;
+                  
+                  # 4. Penggunaan Container (rdf:Bag) untuk grup aktor
+                  exterms:hasActors [
+                      a rdf:Bag ;
+                      rdf:_1 ex:BenedictCumberbatch ;
+                      rdf:_2 ex:MartinFreeman ;
+                      rdf:_3 ex:AndrewScott 
+                  ] .
+
+# Triple tambahan untuk aktor (Subject URIref)
+ex:BenedictCumberbatch exterms:playsCharacter "Sherlock Holmes" .
+ex:MartinFreeman exterms:playsCharacter "Dr. John Watson" .
+ex:AndrewScott exterms:playsCharacter "Jim Moriarty" .
