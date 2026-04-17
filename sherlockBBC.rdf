@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:ex="http://example.org/tvseries/"
+  xmlns:exterms="http://example.org/terms/">
+
+  <!-- Representasi Serial TV sebagai Subject Utama -->
+  <exterms:TVSeries rdf:about="http://example.org/tvseries/SherlockBBC">
+    
+    <!-- 1. Plain Literal dengan Language Tag -->
+    <exterms:title xml:lang="en">Sherlock</exterms:title>
+    
+    <!-- 2. Typed Literal (Integer & Decimal) -->
+    <exterms:releaseYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2010</exterms:releaseYear>
+    <exterms:ratingValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.1</exterms:ratingValue>
+    
+    <!-- 3. Blank Node untuk Kreator -->
+    <exterms:createdBy>
+      <rdf:Description>
+        <exterms:firstName>Steven</exterms:firstName>
+        <exterms:lastName>Moffat</exterms:lastName>
+      </rdf:Description>
+    </exterms:createdBy>
+
+    <!-- 4. Penggunaan Container (rdf:Bag) untuk grup aktor -->
+    <!-- Catatan: Di RDF/XML, kita biasa menggunakan tag <rdf:li> yang secara otomatis memetakan ke rdf:_1, rdf:_2, dst -->
+    <exterms:hasActors>
+      <rdf:Bag>
+        <rdf:li rdf:resource="http://example.org/tvseries/BenedictCumberbatch"/>
+        <rdf:li rdf:resource="http://example.org/tvseries/MartinFreeman"/>
+        <rdf:li rdf:resource="http://example.org/tvseries/AndrewScott"/>
+      </rdf:Bag>
+    </exterms:hasActors>
+    
+  </exterms:TVSeries>
+
+  <!-- Triple tambahan untuk aktor (Subject URIref) -->
+  <rdf:Description rdf:about="http://example.org/tvseries/BenedictCumberbatch">
+    <exterms:playsCharacter>Sherlock Holmes</exterms:playsCharacter>
+  </rdf:Description>
+
+  <rdf:Description rdf:about="http://example.org/tvseries/MartinFreeman">
+    <exterms:playsCharacter>Dr. John Watson</exterms:playsCharacter>
+  </rdf:Description>
+
+  <rdf:Description rdf:about="http://example.org/tvseries/AndrewScott">
+    <exterms:playsCharacter>Jim Moriarty</exterms:playsCharacter>
+  </rdf:Description>
+
+</rdf:RDF>
