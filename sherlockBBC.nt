@@ -1,0 +1,18 @@
+<http://example.org/tvseries/SherlockBBC> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/terms/TVSeries> .
+<http://example.org/tvseries/SherlockBBC> <http://example.org/terms/title> "Sherlock"@en .
+<http://example.org/tvseries/SherlockBBC> <http://example.org/terms/releaseYear> "2010"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/tvseries/SherlockBBC> <http://example.org/terms/ratingValue> "9.1"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+
+<http://example.org/tvseries/SherlockBBC> <http://example.org/terms/createdBy> _:b1 .
+_:b1 <http://example.org/terms/firstName> "Steven" .
+_:b1 <http://example.org/terms/lastName> "Moffat" .
+
+<http://example.org/tvseries/SherlockBBC> <http://example.org/terms/hasActors> _:b2 .
+_:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Bag> .
+_:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://example.org/tvseries/BenedictCumberbatch> .
+_:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> <http://example.org/tvseries/MartinFreeman> .
+_:b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3> <http://example.org/tvseries/AndrewScott> .
+
+<http://example.org/tvseries/BenedictCumberbatch> <http://example.org/terms/playsCharacter> "Sherlock Holmes" .
+<http://example.org/tvseries/MartinFreeman> <http://example.org/terms/playsCharacter> "Dr. John Watson" .
+<http://example.org/tvseries/AndrewScott> <http://example.org/terms/playsCharacter> "Jim Moriarty" .
